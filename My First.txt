@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SJIT Student Portal</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#1e293b;
+}
+
+/* LOGIN */
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#312e81,#4f46e5);
+}
+
+.login-box{
+    width:390px;
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 15px 40px #0005;
+}
+
+.login-box h1{
+    text-align:center;
+    color:#312e81;
+    margin-bottom:8px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.login-box label{
+    display:block;
+    margin:12px 0 6px;
+    font-weight:bold;
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    margin-top:20px;
+    border:0;
+    border-radius:8px;
+    background:#4f46e5;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#3730a3;
+}
+
+#error{
+    color:#dc2626;
+    text-align:center;
+    margin-top:12px;
+}
+
+/* APP */
+#app{
+    display:none;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:240px;
+    background:#111827;
+    color:white;
+    padding:25px 15px;
+    overflow-y:auto;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar small{
+    display:block;
+    text-align:center;
+    color:#94a3b8;
+    margin:5px 0 25px;
+}
+
+.menu button{
+    width:100%;
+    padding:12px;
+    margin:3px 0;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    color:#cbd5e1;
+    text-align:left;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.menu button:hover,
+.menu button.active{
+    background:#4f46e5;
+    color:white;
+}
+
+.logout{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:0;
+    border-radius:7px;
+    background:#dc2626;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.main{
+    margin-left:240px;
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    box-shadow:0 2px 8px #0001;
+}
+
+.content{
+    padding:30px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.title{
+    margin-bottom:20px;
+}
+
+/* DASHBOARD */
+.welcome{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 3px 12px #0001;
+}
+
+.card h2{
+    margin:10px 0;
+    color:#4f46e5;
+}
+
+/* PANEL */
+.panel{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 3px 12px #0001;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:left;
+}
+
+th{
+    background:#f8fafc;
+}
+
+/* NOTES */
+.note{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 3px 12px #0001;
+}
+
+.note button{
+    margin-top:15px;
+}
+
+.note-content{
+    display:none;
+    background:#f8fafc;
+    padding:18px;
+    margin-top:15px;
+    border-radius:8px;
+    line-height:1.8;
+}
+
+.note-content.show{
+    display:block;
+}
+
+/* BUTTONS */
+.primary{
+    background:#4f46e5;
+    color:white;
+    border:0;
+    padding:11px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.primary:disabled{
+    background:#94a3b8;
+    cursor:not-allowed;
+}
+
+.secondary{
+    background:white;
+    border:1px solid #cbd5e1;
+    padding:11px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* CODING */
+.code-box{
+    margin-top:20px;
+    display:none;
+}
+
+textarea{
+    width:100%;
+    min-height:230px;
+    margin:15px 0;
+    padding:15px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-family:monospace;
+    font-size:14px;
+}
+
+.output{
+    background:#0f172a;
+    color:white;
+    padding:18px;
+    border-radius:8px;
+    min-height:70px;
+    margin-top:15px;
+    white-space:pre-wrap;
+}
+
+/* TEST */
+.test-info{
+    display:flex;
+    justify-content:space-between;
+    background:#eef2ff;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+.question{
+    background:#f8fafc;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+}
+
+.question label{
+    display:block;
+    padding:10px;
+    cursor:pointer;
+}
+
+.question input{
+    margin-right:8px;
+}
+
+.test-result{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    background:#ecfdf5;
+    border-radius:10px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* PROFILE */
+.profile-box{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:25px;
+}
+
+.avatar{
+    font-size:80px;
+    text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        padding:0 15px;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    .profile-box{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<h1>🎓 SJIT Student Portal</h1>
+<p>Authorized Member Login</p>
+
+<label>Member Name</label>
+
+<input
+type="text"
+id="username"
+placeholder="Enter your name"
+>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter password"
+>
+
+<button class="login-btn" onclick="login()">
+Login
+</button>
+
+<div id="error"></div>
+
+</div>
+</div>
+
+
+<!-- ================= PORTAL ================= -->
+
+<div id="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>🎓 SJIT</h2>
+<small>Student Portal</small>
+
+<div class="menu">
+
+<button class="active"
+onclick="showPage('dashboard',this)">
+🏠 Dashboard
+</button>
+
+<button onclick="showPage('profile',this)">
+👤 My Profile
+</button>
+
+<button onclick="showPage('attendance',this)">
+📊 Attendance
+</button>
+
+<button onclick="showPage('notes',this)">
+📚 Class Notes
+</button>
+
+<button onclick="showPage('timetable',this)">
+🕐 Timetable
+</button>
+
+<button onclick="showPage('marks',this)">
+📈 Marks & Results
+</button>
+
+<button onclick="showPage('coding',this)">
+💻 Coding Practice
+</button>
+
+<button onclick="showPage('test',this)">
+📝 Online Test
+</button>
+
+</div>
+
+<button class="logout" onclick="logout()">
+🚪 Logout
+</button>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h3 id="pageTitle">Student Dashboard</h3>
+
+<span>
+👤 <b id="topName"></b>
+</span>
+
+</div>
+
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section active">
+
+<div class="welcome">
+
+<h1>
+Welcome <span id="welcomeName"></span> 👋
+</h1>
+
+<p style="margin-top:10px">
+Welcome to your Student Learning Portal.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<p>Attendance</p>
+<h2>92%</h2>
+<p>Overall</p>
+</div>
+
+<div class="card">
+<p>CGPA</p>
+<h2>8.65</h2>
+<p>Current CGPA</p>
+</div>
+
+<div class="card">
+<p>Average Marks</p>
+<h2>82%</h2>
+<p>Good Performance</p>
+</div>
+
+<div class="card">
+<p>Coding Solved</p>
+<h2 id="solvedCount">0</h2>
+<p>Problems</p>
+</div>
+
+</div>
+
+<br>
+
+<div class="panel">
+
+<h2>📚 Learning</h2>
+
+<br>
+
+<button class="primary"
+onclick="showPageById('notes')">
+Class Notes
+</button>
+
+<button class="primary"
+onclick="showPageById('coding')">
+Coding Practice
+</button>
+
+<button class="primary"
+onclick="showPageById('test')">
+Online Test
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="section">
+
+<h1 class="title">👤 My Profile</h1>
+
+<div class="panel profile-box">
+
+<div class="avatar">👨‍🎓</div>
+
+<div>
+
+<table>
+
+<tr>
+<th>Name</th>
+<td id="profileName"></td>
+</tr>
+
+<tr>
+<th>Department</th>
+<td>Information Technology</td>
+</tr>
+
+<tr>
+<th>Year</th>
+<td>2nd Year</td>
+</tr>
+
+<tr>
+<th>College</th>
+<td>St. Joseph's Institute of Technology</td>
+</tr>
+
+<tr>
+<th>CGPA</th>
+<td>8.65</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>Authorized Member</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ATTENDANCE -->
+
+<section id="attendance" class="section">
+
+<h1 class="title">📊 Attendance</h1>
+
+<div class="panel">
+
+<h2>Overall Attendance: 92%</h2>
+
+<br>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Present</th>
+<th>Total</th>
+<th>Percentage</th>
+</tr>
+
+<tr>
+<td>Java Programming</td>
+<td>28</td>
+<td>30</td>
+<td>93%</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>27</td>
+<td>30</td>
+<td>90%</td>
+</tr>
+
+<tr>
+<td>DBMS</td>
+<td>29</td>
+<td>30</td>
+<td>97%</td>
+</tr>
+
+<tr>
+<td>Web Development</td>
+<td>26</td>
+<td>30</td>
+<td>87%</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- NOTES -->
+
+<section id="notes" class="section">
+
+<h1 class="title">📚 Class Notes</h1>
+
+<div class="grid">
+
+<div class="note">
+
+<h2>☕ Java Programming</h2>
+
+<p>OOP, Inheritance, Exception Handling</p>
+
+<button class="primary"
+onclick="toggleNote('java')">
+View Note
+</button>
+
+<div id="java" class="note-content">
+
+<h3>Java Notes</h3>
+
+<br>
+
+<b>OOP Concepts</b>
+
+<p>
+Class<br>
+Object<br>
+Encapsulation<br>
+Inheritance<br>
+Polymorphism<br>
+Abstraction
+</p>
+
+<br>
+
+<b>Exception Handling</b>
+
+<p>
+try, catch, finally, throw and throws
+are used for exception handling.
+</p>
+
+</div>
+</div>
+
+
+<div class="note">
+
+<h2>🐍 Python</h2>
+
+<p>Variables, Lists, Functions</p>
+
+<button class="primary"
+onclick="toggleNote('python')">
+View Note
+</button>
+
+<div id="python" class="note-content">
+
+<h3>Python Notes</h3>
+
+<br>
+
+<b>Variables</b>
+
+<p>
+Variables store values in a program.
+</p>
+
+<br>
+
+<b>Lists</b>
+
+<p>
+A list stores multiple values.
+</p>
+
+<br>
+
+<b>Functions</b>
+
+<p>
+Functions are reusable blocks of code.
+</p>
+
+</div>
+</div>
+
+
+<div class="note">
+
+<h2>🗄️ DBMS</h2>
+
+<p>SQL, Keys, ER Model, Normalization</p>
+
+<button class="primary"
+onclick="toggleNote('dbms')">
+View Note
+</button>
+
+<div id="dbms" class="note-content">
+
+<h3>DBMS Notes</h3>
+
+<br>
+
+<b>Primary Key</b>
+
+<p>
+Uniquely identifies each record.
+</p>
+
+<br>
+
+<b>Foreign Key</b>
+
+<p>
+Connects related tables.
+</p>
+
+<br>
+
+<b>Normalization</b>
+
+<p>
+Reduces unnecessary data redundancy.
+</p>
+
+</div>
+</div>
+
+
+<div class="note">
+
+<h2>🌐 Web Development</h2>
+
+<p>HTML, CSS, JavaScript</p>
+
+<button class="primary"
+onclick="toggleNote('web')">
+View Note
+</button>
+
+<div id="web" class="note-content">
+
+<h3>Web Development Notes</h3>
+
+<br>
+
+<b>HTML</b>
+
+<p>
+HTML creates webpage structure.
+</p>
+
+<br>
+
+<b>CSS</b>
+
+<p>
+CSS is used to style webpages.
+</p>
+
+<br>
+
+<b>JavaScript</b>
+
+<p>
+JavaScript adds functionality and
+interactivity to webpages.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TIMETABLE -->
+
+<section id="timetable" class="section">
+
+<h1 class="title">🕐 Timetable</h1>
+
+<div class="panel">
+
+<table>
+
+<tr>
+<th>Day</th>
+<th>9 - 10</th>
+<th>10 - 11</th>
+<th>11 - 12</th>
+<th>2 - 3</th>
+</tr>
+
+<tr>
+<td>Monday</td>
+<td>Java</td>
+<td>DBMS</td>
+<td>Python</td>
+<td>Web Development</td>
+</tr>
+
+<tr>
+<td>Tuesday</td>
+<td>Python</td>
+<td>Java</td>
+<td>DBMS</td>
+<td>Cloud</td>
+</tr>
+
+<tr>
+<td>Wednesday</td>
+<td>Web</td>
+<td>Python</td>
+<td>Java</td>
+<td>DBMS</td>
+</tr>
+
+<tr>
+<td>Thursday</td>
+<td>DBMS</td>
+<td>Cloud</td>
+<td>Python</td>
+<td>Java</td>
+</tr>
+
+<tr>
+<td>Friday</td>
+<td>Cloud</td>
+<td>Java</td>
+<td>Python</td>
+<td>Web</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- MARKS -->
+
+<section id="marks" class="section">
+
+<h1 class="title">📈 Marks & Results</h1>
+
+<div class="panel">
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Internal 1</th>
+<th>Internal 2</th>
+<th>Assignment</th>
+<th>Total</th>
+<th>Grade</th>
+</tr>
+
+<tr>
+<td>Java</td>
+<td>22/25</td>
+<td>23/25</td>
+<td>9/10</td>
+<td>89/100</td>
+<td>A+</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>20/25</td>
+<td>21/25</td>
+<td>9/10</td>
+<td>82/100</td>
+<td>A</td>
+</tr>
+
+<tr>
+<td>DBMS</td>
+<td>23/25</td>
+<td>22/25</td>
+<td>10/10</td>
+<td>91/100</td>
+<td>A+</td>
+</tr>
+
+<tr>
+<td>Web Development</td>
+<td>21/25</td>
+<td>22/25</td>
+<td>9/10</td>
+<td>86/100</td>
+<td>A+</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- CODING -->
+
+<section id="coding" class="section">
+
+<h1 class="title">💻 Coding Practice</h1>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>☕ Java</h2>
+
+<p style="margin:10px 0">
+Find the sum of two numbers.
+</p>
+
+<button class="primary"
+onclick="openCoding('Java')">
+Practice
+</button>
+
+</div>
+
+
+<div class="panel">
+
+<h2>🐍 Python</h2>
+
+<p style="margin:10px 0">
+Find the sum of two numbers.
+</p>
+
+<button class="primary"
+onclick="openCoding('Python')">
+Practice
+</button>
+
+</div>
+
+
+<div class="panel">
+
+<h2>⚙️ C</h2>
+
+<p style="margin:10px 0">
+Find the sum of two numbers.
+</p>
+
+<button class="primary"
+onclick="openCoding('C')">
+Practice
+</button>
+
+</div>
+
+</div>
+
+
+<div id="codeBox" class="panel code-box">
+
+<h2 id="codeTitle"></h2>
+
+<p id="problem"></p>
+
+<textarea
+id="editor"
+placeholder="Write your code here..."
+></textarea>
+
+<button class="primary"
+onclick="submitCode()">
+Submit Code
+</button>
+
+<button class="secondary"
+onclick="clearCode()">
+Clear
+</button>
+
+<div id="output" class="output">
+Output will appear here...
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= ONLINE TEST ================= -->
+
+<section id="test" class="section">
+
+<h1 class="title">📝 Online Test</h1>
+
+<div class="panel">
+
+<div class="test-info">
+
+<span>
+<b>Subject:</b> Web Development
+</span>
+
+<span>
+<b>Questions:</b> 10
+</span>
+
+<span>
+<b>Time:</b> <span id="timer">10:00</span>
+</span>
+
+</div>
+
+<div id="quiz"></div>
+
+<button
+class="primary"
+id="submitTestBtn"
+onclick="submitTest()">
+Submit Test
+</button>
+
+<div
+id="testResult"
+class="test-result">
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+</div>
+</div>
+
+
+<script>
+
+/* ==========================================
+MEMBERS
+========================================== */
+
+const members = {
+
+"Harish":"Harish@123",
+"Dhanaja":"Dhanaja@123",
+"Dharini":"Dharini@123",
+"Nathiya":"Nathiya@123",
+"Saravanan":"Saravanan@123",
+"Kavi":"Kavi@123",
+"Madhu":"Madhu@123",
+"Keerthi":"Keerthi@123",
+"Nive":"Nive@123",
+"Jenni":"Jenni@123"
+
+};
+
+
+/* ==========================================
+PAGE TITLES (shared by both nav functions)
+========================================== */
+
+const pageTitles = {
+
+dashboard:"Student Dashboard",
+profile:"My Profile",
+attendance:"Attendance",
+notes:"Class Notes",
+timetable:"Timetable",
+marks:"Marks & Results",
+coding:"Coding Practice",
+test:"Online Test"
+
+};
+
+
+/* ==========================================
+LOGIN
+========================================== */
+
+function login(){
+
+let name =
+document.getElementById("username")
+.value.trim();
+
+let password =
+document.getElementById("password")
+.value;
+
+let member =
+Object.keys(members).find(
+m => m.toLowerCase() === name.toLowerCase()
+);
+
+if(!member){
+
+document.getElementById("error")
+.innerText =
+"❌ Unauthorized member.";
+
+return;
+
+}
+
+if(members[member] !== password){
+
+document.getElementById("error")
+.innerText =
+"❌ Incorrect password.";
+
+return;
+
+}
+
+document.getElementById("error").innerText = "";
+
+localStorage.setItem(
+"loggedMember",
+member
+);
+
+openPortal(member);
+
+}
+
+
+/* ==========================================
+OPEN PORTAL
+========================================== */
+
+function openPortal(member){
+
+document.getElementById("loginPage")
+.style.display="none";
+
+document.getElementById("app")
+.style.display="block";
+
+document.getElementById("topName")
+.innerText=member;
+
+document.getElementById("welcomeName")
+.innerText=member;
+
+document.getElementById("profileName")
+.innerText=member;
+
+document.getElementById("solvedCount")
+.innerText=
+localStorage.getItem(
+"solved_"+member
+)||0;
+
+}
+
+
+/* ==========================================
+LOGOUT
+========================================== */
+
+function logout(){
+
+localStorage.removeItem("loggedMember");
+
+location.reload();
+
+}
+
+
+/* ==========================================
+NAVIGATION (single shared implementation)
+========================================== */
+
+function activatePage(id){
+
+document.querySelectorAll(".section")
+.forEach(
+s=>s.classList.remove("active")
+);
+
+document.getElementById(id)
+.classList.add("active");
+
+document.getElementById("pageTitle")
+.innerText = pageTitles[id];
+
+if(id==="test"){
+startTest();
+}
+
+}
+
+
+function showPage(id,button){
+
+activatePage(id);
+
+document.querySelectorAll(".menu button")
+.forEach(
+b=>b.classList.remove("active")
+);
+
+button.classList.add("active");
+
+}
+
+
+function showPageById(id){
+
+activatePage(id);
+
+// keep sidebar highlight in sync when navigating
+// from a dashboard shortcut button instead of the menu
+document.querySelectorAll(".menu button")
+.forEach(b=>{
+
+b.classList.toggle(
+"active",
+b.getAttribute("onclick")===
+`showPage('${id}',this)`
+);
+
+});
+
+}
+
+
+/* ==========================================
+NOTES
+========================================== */
+
+function toggleNote(id){
+
+document.getElementById(id)
+.classList.toggle("show");
+
+}
+
+
+/* ==========================================
+CODING PRACTICE
+========================================== */
+
+let selectedLanguage="";
+
+function openCoding(language){
+
+selectedLanguage=language;
+
+document.getElementById("codeBox")
+.style.display="block";
+
+document.getElementById("codeTitle")
+.innerText=
+language+" Coding Practice";
+
+document.getElementById("problem")
+.innerText=
+"Problem: Write a program to find the sum of two numbers.";
+
+document.getElementById("editor")
+.value="";
+
+document.getElementById("output")
+.innerText=
+"Output will appear here...";
+
+}
+
+
+function submitCode(){
+
+let code=
+document.getElementById("editor")
+.value.trim();
+
+if(code===""){
+
+document.getElementById("output")
+.innerText=
+"⚠️ Please write your code.";
+
+return;
+
+}
+
+let member=
+localStorage.getItem("loggedMember");
+
+let count=
+Number(
+localStorage.getItem(
+"solved_"+member
+)||0
+);
+
+count++;
+
+localStorage.setItem(
+"solved_"+member,
+count
+);
+
+document.getElementById("solvedCount")
+.innerText=count;
+
+document.getElementById("output")
+.innerText=
+"✅ Code submitted successfully!\n"+
+"Language: "+selectedLanguage+"\n"+
+"Practice count: "+count+
+"\n\nNote: this is a practice log only — "+
+"the code is not compiled or executed.";
+
+}
+
+
+function clearCode(){
+
+document.getElementById("editor")
+.value="";
+
+document.getElementById("output")
+.innerText=
+"Output will appear here...";
+
+}
+
+
+/* ==========================================
+ONLINE TEST QUESTIONS
+========================================== */
+
+const questions=[
+
+{
+q:"What is HTML?",
+options:[
+"A programming language",
+"A markup language",
+"A database",
+"An operating system"
+],
+answer:1
+},
+
+{
+q:"What is CSS used for?",
+options:[
+"Database management",
+"Web page styling",
+"Server hardware",
+"Operating system"
+],
+answer:1
+},
+
+{
+q:"Which language adds interactivity to webpages?",
+options:[
+"HTML",
+"CSS",
+"JavaScript",
+"SQL"
+],
+answer:2
+},
+
+{
+q:"Which tag creates a paragraph?",
+options:[
+"<p>",
+"<h1>",
+"<br>",
+"<a>"
+],
+answer:0
+},
+
+{
+q:"Which CSS property changes text color?",
+options:[
+"font",
+"color",
+"text",
+"style"
+],
+answer:1
+},
+
+{
+q:"Which selector represents an ID?",
+options:[
+".",
+"#",
+"*",
+"@"
+],
+answer:1
+},
+
+{
+q:"Which language is used for database queries?",
+options:[
+"HTML",
+"CSS",
+"SQL",
+"XML"
+],
+answer:2
+},
+
+{
+q:"Which tag is used for the largest heading?",
+options:[
+"<h6>",
+"<h4>",
+"<h1>",
+"<head>"
+],
+answer:2
+},
+
+{
+q:"Which tag is used to create a hyperlink?",
+options:[
+"<link>",
+"<a>",
+"<href>",
+"<url>"
+],
+answer:1
+},
+
+{
+q:"Which HTML tag is used to insert an image?",
+options:[
+"<image>",
+"<pic>",
+"<img>",
+"<src>"
+],
+answer:2
+}
+
+];
+
+
+/* ==========================================
+LOAD QUESTIONS
+========================================== */
+
+function loadQuiz(){
+
+let html="";
+
+questions.forEach(
+(item,index)=>{
+
+html+=`
+
+<div class="question">
+
+<h3>
+${index+1}. ${item.q}
+</h3>
+
+<br>
+
+${item.options.map(
+(option,i)=>`
+
+<label>
+
+<input
+type="radio"
+name="q${index}"
+value="${i}"
+>
+
+${option}
+
+</label>
+
+`
+).join("")}
+
+</div>
+
+`;
+
+});
+
+document.getElementById("quiz")
+.innerHTML=html;
+
+}
+
+
+/* ==========================================
+TEST TIMER
+========================================== */
+
+let timeLeft=600;
+let timerInterval=null;
+let testStarted=false;
+
+function startTest(){
+
+if(testStarted) return;
+
+testStarted=true;
+
+timeLeft=600;
+
+document.getElementById("timer")
+.innerText="10:00";
+
+timerInterval=
+setInterval(updateTimer,1000);
+
+}
+
+
+function updateTimer(){
+
+let minutes=
+Math.floor(timeLeft/60);
+
+let seconds=
+timeLeft%60;
+
+document.getElementById("timer")
+.innerText=
+String(minutes).padStart(2,"0")
++
+":"
++
+String(seconds).padStart(2,"0");
+
+timeLeft--;
+
+if(timeLeft<0){
+
+clearInterval(timerInterval);
+
+submitTest();
+
+}
+
+}
+
+
+/* ==========================================
+SUBMIT TEST
+========================================== */
+
+function submitTest(){
+
+if(!testStarted) return;
+
+clearInterval(timerInterval);
+
+testStarted=false;
+
+let score=0;
+
+questions.forEach(
+(item,index)=>{
+
+let selected=
+document.querySelector(
+`input[name="q${index}"]:checked`
+);
+
+if(
+selected &&
+Number(selected.value)===item.answer
+){
+
+score++;
+
+}
+
+});
+
+let percentage=
+((score/questions.length)*100).toFixed(1);
+
+let member=
+localStorage.getItem("loggedMember");
+
+localStorage.setItem(
+"testScore_"+member,
+score
+);
+
+document.getElementById("testResult")
+.style.display="block";
+
+document.getElementById("testResult")
+.innerHTML=
+"🎉 Test Completed!<br><br>"+
+"Student: "+member+
+"<br>Score: "+score+
+"/"+questions.length+
+"<br>Percentage: "+percentage+"%";
+
+document.getElementById("submitTestBtn")
+.disabled=true;
+
+document.getElementById("submitTestBtn")
+.innerText="Test Submitted";
+
+}
+
+
+/* ==========================================
+INITIALIZE
+========================================== */
+
+loadQuiz();
+
+window.onload=function(){
+
+let member=
+localStorage.getItem("loggedMember");
+
+if(member && members[member]){
+
+openPortal(member);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
